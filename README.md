@@ -1,66 +1,35 @@
-## Foundry
+# Clockie NFT
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+An ERC721 NFT built with Foundry. Each token is minted with its own metadata link.
 
-Foundry consists of:
+## Deployed contract
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+Verified on Sepolia:
+https://sepolia.etherscan.io/address/0xbC5111c09AD324BbC46C703c646240b69da77308#code
 
-## Documentation
+## Setup
 
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```bash
+git clone --recurse-submodules https://github.com/bobolaakin345-source/clockie-nft.git
+cd clockie-nft
+forge build
 ```
 
-### Test
+## Test
 
-```shell
-$ forge test
+```bash
+forge test
 ```
 
-### Format
+## Deploy
 
-```shell
-$ forge fmt
+```bash
+forge script script/DeployTimeNft.s.sol:DeployTimeNft --rpc-url $SEPOLIA_RPC_URL --account <keystore_name> --broadcast
 ```
 
-### Gas Snapshots
+## Mint
 
-```shell
-$ forge snapshot
+```bash
+forge script script/Interactions.s.sol:MintTimeNft --rpc-url $SEPOLIA_RPC_URL --account <keystore_name> --broadcast
 ```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
 ```
