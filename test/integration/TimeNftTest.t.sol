@@ -2,8 +2,8 @@
 pragma solidity ^0.8.33;
 
 import {Test} from "forge-std/Test.sol";
-import {DeployTimeNft} from "../script/DeployTimeNft.s.sol";
-import {TimeNft} from "../src/TimeNft.sol";
+import {DeployTimeNft} from "../../script/DeployTimeNft.s.sol";
+import {TimeNft} from "../../src/TimeNft.sol";
 import {IERC721Errors} from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
 
 contract TimeNftTest is Test {
