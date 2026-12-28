@@ -27,4 +27,13 @@ contract FlipMoodTest is Test {
         vm.expectRevert();
         nft.flipMood(0);
     }
+
+    function testFlippingTwiceRestoresMood() public {
+    string memory before = nft.tokenURI(0);
+    vm.startPrank(user);
+    nft.flipMood(0);
+    nft.flipMood(0);
+    vm.stopPrank();
+    assertEq(nft.tokenURI(0), before);
+}
 }
